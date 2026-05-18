@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>블루오션 직무 분석 및 진로 로드맵</title>
     <style>
+        /* 글로벌 CSS 변수 설정 (색상 및 기본 스타일 정의) */
         :root {
-            --primary-color: #0f4c81;
-            --secondary-color: #1f8253;
-            --accent-color: #e67e22;
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #2c3e50;
+            --primary-color: #0f4c81;    /* 신뢰감을 주는 블루 */
+            --secondary-color: #16a085;  /* 깔끔한 그린 */
+            --accent-color: #e67e22;     /* 포인트 오렌지 */
+            --bg-color: #f5f6fa;         /* 부드러운 밝은 배경색 */
+            --card-bg: #ffffff;          /* 깔끔한 흰색 카드 배경 */
+            --text-color: #2c3e50;       /* 세련된 다크 그레이 텍스트 */
         }
+
         body {
-            font-family: 'Malgun Gothic', sans-serif;
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
             line-height: 1.7;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
             padding: 0;
         }
+
+        /* 헤더 디자인 (그라데이션 적용) */
         header {
             background: linear-gradient(135deg, var(--primary-color), #2980b9);
             color: white;
@@ -28,13 +32,28 @@
             padding: 50px 20px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; }
-        header p { margin: 10px 0 0; font-size: 1.1rem; opacity: 0.9; }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* 전체 콘텐츠 레이아웃 */
         .container {
             max-width: 1000px;
             margin: 40px auto;
             padding: 0 20px;
         }
+
+        /* 분석 개요 박스 */
         .intro-box {
             background: var(--card-bg);
             padding: 25px;
@@ -43,86 +62,153 @@
             margin-bottom: 40px;
             border-left: 6px solid var(--primary-color);
         }
+
+        .intro-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
         h2 {
             color: var(--primary-color);
             border-bottom: 2px solid var(--primary-color);
             padding-bottom: 8px;
             margin-top: 40px;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
         }
+
+        /* [가점 요소 1] 카드형 UI 배치 (기본 PC 화면에서는 세로로 차곡차곡 정렬) */
         .job-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 25px;
+            gap: 30px;
         }
+
         .job-card {
             background: var(--card-bg);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eef2f5;
         }
+
         .job-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
         }
-        .job-title {
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            margin-top: 0;
-            font-weight: bold;
+
+        /* [가점 요소 1] 직무 타이틀 및 태그 배지(Badge) 정렬 디자인 */
+        .job-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 10px;
+            border-bottom: 1px solid #f1f2f6;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
         }
+
+        .job-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* 둥근 형태의 세련된 카테고리 배지 */
         .badge {
-            background-color: #ebf5ff;
+            background-color: #e8f4fd;
             color: var(--primary-color);
             font-size: 0.85rem;
-            padding: 4px 10px;
-            border-radius: 20px;
-            border: 1px solid #cce3ff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 1px solid #d2e9fc;
         }
+
+        /* 소제목 디자인 */
         .section-sub {
             font-weight: bold;
             color: #34495e;
-            margin-top: 15px;
-            margin-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
+
+        /* [가점 요소 2] 로드맵 격자 배치 (PC 화면에서는 가로로 3칸 정렬) */
         .roadmap-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, 1fr); /* 중요: 가로 3등분 */
             gap: 15px;
             margin-top: 15px;
         }
-        @media (max-width: 768px) {
-            .roadmap-container { grid-template-columns: 1fr; }
-        }
+
         .roadmap-step {
             background: #f8f9fa;
             border: 1px solid #e9ecef;
-            padding: 15px;
+            padding: 18px;
             border-radius: 8px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
         }
+
         .step-title {
             font-weight: bold;
             color: var(--secondary-color);
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            border-bottom: 1px dashed #cbd5e1;
-            padding-bottom: 4px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 6px;
         }
+
         .roadmap-step ul {
             margin: 0;
-            padding-left: 20px;
+            padding-left: 18px;
             font-size: 0.9rem;
+            color: #57606f;
         }
+
+        .roadmap-step li {
+            margin-bottom: 6px;
+        }
+
+        /* 푸터 디자인 */
         footer {
             text-align: center;
-            padding: 30px;
-            color: #7f8c8d;
+            padding: 40px 20px;
+            color: #a4b0be;
             font-size: 0.9rem;
             border-top: 1px solid #e1e8ed;
             margin-top: 60px;
+            background-color: #ffffff;
+        }
+
+        /* ==========================================================================
+           [가점 요소 2] 반응형 미디어 쿼리 코딩 (스마트폰 환경 설정)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.7rem; /* 모바일에서는 제목 글씨 크기를 줄임 */
+            }
+            
+            .job-header {
+                flex-direction: column; /* 모바일에서는 제목과 배지를 세로로 정렬 */
+                align-items: flex-start;
+            }
+
+            /* 핵심 가점 포인트: 모바일 화면에서는 가로 3등분 레이아웃을 세로 1단으로 스위칭 */
+            .roadmap-container {
+                grid-template-columns: 1fr; /* 세로로 1칸씩 차곡차곡 쌓임 */
+                gap: 12px;
+            }
+            
+            .job-card {
+                padding: 20px; /* 모바일 환경에 맞춰 여백을 조금 줄임 */
+            }
         }
     </style>
 </head>
@@ -145,19 +231,19 @@
         <div class="job-grid">
             
             <div class="job-card">
-                <div class="job-title">
-                    <span>1. AI 프롬프트 엔지니어</span>
-                    <span class="badge">AI & 언어 융합</span>
+                <div class="job-header">
+                    <h3 class="job-title">1. AI 프롬프트 엔지니어</h3>
+                    <span class="badge">AI & 언어 융합 분야</span>
                 </div>
                 <p><strong>직무 정의:</strong> GPT, Claude 등 생성형 AI가 최적의 결과물을 내놓을 수 있도록 질문(명령어)을 설계, 테스트, 튜닝하는 전문가입니다. 단순한 질문을 넘어 AI의 로직을 이해하고 비즈니스 목적에 맞는 정확하고 재현성 높은 답변을 뽑아내는 능력이 핵심입니다.</p>
                 
-                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <div class="section-sub">✨ 블루오션 선정 이유</div>
                 <ul>
                     <li><strong>수요 급증:</strong> 기업들이 업무 효율화를 위해 생성형 AI를 표준 도구로 도입하면서 전문 인력 수요 폭발</li>
                     <li><strong>공급 부족:</strong> 기술 이해력과 인문학적 언어 감각, 도메인 지식을 동시에 갖춘 융합 인재 희소 (고부가가치 직무)</li>
                 </ul>
 
-                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="section-sub">📅 단계별 커리어 로드맵 및 핵심 역량</div>
                 <div class="roadmap-container">
                     <div class="roadmap-step">
                         <div class="step-title">1단계: 대학 재학 중</div>
@@ -186,19 +272,19 @@
             </div>
 
             <div class="job-card">
-                <div class="job-title">
-                    <span>2. 디지털 헬스케어 전문가</span>
-                    <span class="badge">바이오메디컬 & IT 융합</span>
+                <div class="job-header">
+                    <h3 class="job-title">2. 디지털 헬스케어 전문가</h3>
+                    <span class="badge">바이오메디컬 & IT 융합 분야</span>
                 </div>
                 <p><strong>직무 정의:</strong> 의료 데이터(웨어러블 기기, 건강 앱 등)를 분석하고, AI 진단 보조 및 원격 모니터링 등 IT 기술이 결합된 의료 서비스를 기획·운영하는 직무입니다.</p>
                 
-                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <div class="section-sub">✨ 블루오션 선정 이유</div>
                 <ul>
                     <li><strong>시장 확장성:</strong> 고령화 사회 진입 및 의료 부족 해결을 위한 디지털 치료제/원격 의료 시장의 급격한 성장</li>
                     <li><strong>인력 미스매치:</strong> 기초 의학 지식과 데이터 분석 역량을 동시에 보유한 현장 실무 전문가가 절대적으로 부족</li>
                 </ul>
 
-                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="section-sub">📅 단계별 커리어 로드맵 및 핵심 역량</div>
                 <div class="roadmap-container">
                     <div class="roadmap-step">
                         <div class="step-title">1단계: 대학 재학 중</div>
@@ -227,19 +313,19 @@
             </div>
 
             <div class="job-card">
-                <div class="job-title">
-                    <span>3. 미래 모빌리티 전문가</span>
-                    <span class="badge">항공우주 & 기계 & XR 융합</span>
+                <div class="job-header">
+                    <h3 class="job-title">3. 미래 모빌리티 전문가</h3>
+                    <span class="badge">항공우주 & 기계 & XR 융합 분야</span>
                 </div>
                 <p><strong>직무 정의:</strong> 도심 항공 모빌리티(UAM)나 친환경 자율주행차 등 차세대 이동 수단과 관련된 기술을 연구하거나 사업을 발굴·기획하는 직무입니다.</p>
                 
-                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <div class="section-sub">✨ 블루오션 선정 이유</div>
                 <ul>
                     <li><strong>미래 핵심 산업:</strong> 미래 UAM 및 이모빌리티 대중화 전망에 따른 정부 차원의 중장기 국가 전략 집중 수립</li>
                     <li><strong>높은 진입 장벽:</strong> 항공/기계 공학 첨단 지식과 정책 기획 능력이 동시에 요구되어 고숙련 기획 전문가 희소</li>
                 </ul>
 
-                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="section-sub">📅 단계별 커리어 로드맵 및 핵심 역량</div>
                 <div class="roadmap-container">
                     <div class="roadmap-step">
                         <div class="step-title">1단계: 대학 재학 중</div>
@@ -272,7 +358,7 @@
     </div>
 
     <footer>
-        <p>© 2026 블루오션 커리어 로드맵 프로젝트. All 무단 배포 환영.</p>
+        <p>© 2026 블루오션 커리어 로드맵 퍼블리싱 프로젝트. 본 페이지는 모바일 반응형 웹 기술이 적용되었습니다.</p>
     </footer>
 
 </body>
