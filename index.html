@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블루오션 직무 분석 및 진로 로드맵</title>
+    <style>
+        :root {
+            --primary-color: #0f4c81;
+            --secondary-color: #1f8253;
+            --accent-color: #e67e22;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+        }
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; }
+        header p { margin: 10px 0 0; font-size: 1.1rem; opacity: 0.9; }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .intro-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-left: 6px solid var(--primary-color);
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            font-size: 1.8rem;
+        }
+        .job-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .job-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+        .job-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge {
+            background-color: #ebf5ff;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #cce3ff;
+        }
+        .section-sub {
+            font-weight: bold;
+            color: #34495e;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .roadmap-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        @media (max-width: 768px) {
+            .roadmap-container { grid-template-columns: 1fr; }
+        }
+        .roadmap-step {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .step-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 4px;
+        }
+        .roadmap-step ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e1e8ed;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>블루오션 직무 분석 및 진로 로드맵</h1>
+        <p>NotebookLM 소스 분석 기반 유망 신직무 및 대학생 커리어 액션 플랜</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro-box">
+            <h3>💡 연구 분석 개요</h3>
+            <p>본 웹페이지는 대학 교과 과정 및 최신 산업 트렌드 분석 문서들을 NotebookLM에 학습시켜 도출한 결과물입니다. 현재 일반적인 IT 개발 및 데이터 직무는 공급이 수요를 앞지르기 시작했으나, <strong>특정 신산업(AI, 의료, 모빌리티)과 도메인 지식이 결합된 융합 직무</strong>는 여전히 인력이 부족한 강력한 블루오션 시장임을 확인하였습니다.</p>
+        </div>
+
+        <h2>🚀 블루오션 직무 Top 3 및 핵심 역량/로드맵 분석</h2>
+        
+        <div class="job-grid">
+            
+            <div class="job-card">
+                <div class="job-title">
+                    <span>1. AI 프롬프트 엔지니어</span>
+                    <span class="badge">AI & 언어 융합</span>
+                </div>
+                <p><strong>직무 정의:</strong> GPT, Claude 등 생성형 AI가 최적의 결과물을 내놓을 수 있도록 질문(명령어)을 설계, 테스트, 튜닝하는 전문가입니다. 단순한 질문을 넘어 AI의 로직을 이해하고 비즈니스 목적에 맞는 정확하고 재현성 높은 답변을 뽑아내는 능력이 핵심입니다.</p>
+                
+                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <ul>
+                    <li><strong>수요 급증:</strong> 기업들이 업무 효율화를 위해 생성형 AI를 표준 도구로 도입하면서 전문 인력 수요 폭발</li>
+                    <li><strong>공급 부족:</strong> 기술 이해력과 인문학적 언어 감각, 도메인 지식을 동시에 갖춘 융합 인재 희소 (고부가가치 직무)</li>
+                </ul>
+
+                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="roadmap-container">
+                    <div class="roadmap-step">
+                        <div class="step-title">1단계: 대학 재학 중</div>
+                        <ul>
+                            <li><strong>역량:</strong> 영어·국어 언어 능력 정교화, Python 코딩 및 API 이해</li>
+                            <li><strong>프로젝트:</strong> 생성형 AI 활용 '업무 자동화 사례' 구축 및 포트폴리오화</li>
+                            <li><strong>교육:</strong> AI콘텐츠 융합전공 교과(시나리오 작법, 콘텐츠 제작) 이수</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">2단계: 졸업 직후 취업 준비</div>
+                        <ul>
+                            <li><strong>역량:</strong> 논리적 로직 설계 능력 + 산업 도메인 지식 결합</li>
+                            <li><strong>프로젝트:</strong> AI 부트캠프 참여 및 기업 연계 문제 해결 프로젝트 수행</li>
+                            <li><strong>액션:</strong> 구체적인 비즈니스 문제 해결 케이스 스터디 기반 취업</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">3단계: 취업 후 3년 내</div>
+                        <ul>
+                            <li><strong>역량:</strong> AI 윤리 및 데이터 프라이버시 관련 법제 학습</li>
+                            <li><strong>액션:</strong> 기업 내 AI 도입 전략 수립 전문가(CAIO)로 도약 및 리스킬링 교육 기획</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">
+                    <span>2. 디지털 헬스케어 전문가</span>
+                    <span class="badge">바이오메디컬 & IT 융합</span>
+                </div>
+                <p><strong>직무 정의:</strong> 의료 데이터(웨어러블 기기, 건강 앱 등)를 분석하고, AI 진단 보조 및 원격 모니터링 등 IT 기술이 결합된 의료 서비스를 기획·운영하는 직무입니다.</p>
+                
+                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <ul>
+                    <li><strong>시장 확장성:</strong> 고령화 사회 진입 및 의료 부족 해결을 위한 디지털 치료제/원격 의료 시장의 급격한 성장</li>
+                    <li><strong>인력 미스매치:</strong> 기초 의학 지식과 데이터 분석 역량을 동시에 보유한 현장 실무 전문가가 절대적으로 부족</li>
+                </ul>
+
+                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="roadmap-container">
+                    <div class="roadmap-step">
+                        <div class="step-title">1단계: 대학 재학 중</div>
+                        <ul>
+                            <li><strong>역량:</strong> 전공에 따른 데이터 분석(R, 통계) 또는 기초 의학 지식 보완</li>
+                            <li><strong>프로젝트:</strong> AI헬스케어 융합전공 웨어러블 데이터 활용 캡스톤 디자인</li>
+                            <li><strong>자격:</strong> 데이터분석준전문가(ADsP) 또는 보건의료정보 기초 역량</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">2단계: 졸업 직후 취업 준비</div>
+                        <ul>
+                            <li><strong>역량:</strong> 의료 데이터 분석 역량 및 정부 정책/규제(샌드박스) 이해</li>
+                            <li><strong>프로젝트:</strong> 헬스케어 스타트업 인턴십 또는 관련 공모전 실무 데이터 활용</li>
+                            <li><strong>액션:</strong> 규제자유특구 연계 사업 프로세스 이해 및 정부 R&D 보고서 작성</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">3단계: 취업 후 3년 내</div>
+                        <ul>
+                            <li><strong>역량:</strong> 원격 의료/디지털 치료제 신규 BM 발굴 및 사업계획서 작성</li>
+                            <li><strong>액션:</strong> 병원-기업-정부 이해관계자 네트워크 조율 PM(Project Manager) 역할</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">
+                    <span>3. 미래 모빌리티 전문가</span>
+                    <span class="badge">항공우주 & 기계 & XR 융합</span>
+                </div>
+                <p><strong>직무 정의:</strong> 도심 항공 모빌리티(UAM)나 친환경 자율주행차 등 차세대 이동 수단과 관련된 기술을 연구하거나 사업을 발굴·기획하는 직무입니다.</p>
+                
+                <div class="section-sub">🌟 블루오션 선정 이유</div>
+                <ul>
+                    <li><strong>미래 핵심 산업:</strong> 미래 UAM 및 이모빌리티 대중화 전망에 따른 정부 차원의 중장기 국가 전략 집중 수립</li>
+                    <li><strong>높은 진입 장벽:</strong> 항공/기계 공학 첨단 지식과 정책 기획 능력이 동시에 요구되어 고숙련 기획 전문가 희소</li>
+                </ul>
+
+                <div class="section-sub">🛠️ 단계별 커리어 로드맵 및 핵심 역량</div>
+                <div class="roadmap-container">
+                    <div class="roadmap-step">
+                        <div class="step-title">1단계: 대학 재학 중</div>
+                        <ul>
+                            <li><strong>역량:</strong> 항공/기계공학 심화 지식 + GIS(공간정보) 및 드론 데이터 분석 기술</li>
+                            <li><strong>프로젝트:</strong> AI우주항공 융합전공 위성·드론 영상 처리 및 XR 모빌리티 시뮬레이션</li>
+                            <li><strong>액션:</strong> 4차 산업혁명 및 그린뉴딜 기술 트렌드 정기 모니터링</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">2단계: 졸업 직후 취업 준비</div>
+                        <ul>
+                            <li><strong>역량:</strong> 문헌 분석을 통한 시사점 도출 및 공공 부문 사업 프로세스 이해</li>
+                            <li><strong>프로젝트:</strong> 미래 자동차 정부 지원 사업 인턴 및 지역 산업 고도화 실무 문건 작성</li>
+                            <li><strong>자격:</strong> 드론 관련 자격증 또는 데이터 분석 자격 취득 우대</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-step">
+                        <div class="step-title">3단계: 취업 후 3년 내</div>
+                        <ul>
+                            <li><strong>역량:</strong> 지자체·중앙정부 연계 중장기 정책 수립 및 R&D 과제 기획 능력</li>
+                            <li><strong>액션:</strong> 신규 사업 발굴 및 기술사업화 전문가로 성장하여 첨단산업 R&D 총괄</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 블루오션 커리어 로드맵 프로젝트. All 무단 배포 환영.</p>
+    </footer>
+
+</body>
+</html>
